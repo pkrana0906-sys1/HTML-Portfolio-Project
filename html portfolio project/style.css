@@ -1,0 +1,1196 @@
+
+/* =========================================================
+   ADVANCED CSS3 & RESPONSIVE ARCHITECTURE
+   Prince Portfolio
+   ========================================================= */
+
+
+/* =========================================================
+   1. CSS VARIABLES
+   ========================================================= */
+
+:root {
+
+    /* Colors */
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --secondary-color: #7c3aed;
+
+    --background-color: #f8fafc;
+    --surface-color: #ffffff;
+
+    --text-color: #0f172a;
+    --muted-text: #64748b;
+
+    --border-color: #e2e8f0;
+
+    /* Shadows */
+    --shadow-small:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    --shadow-medium:
+        0 10px 25px rgba(0, 0, 0, 0.10);
+
+    --shadow-large:
+        0 20px 45px rgba(0, 0, 0, 0.15);
+
+    /* Radius */
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+
+    /* Layout */
+    --container-width: 1200px;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 6rem;
+
+    /* Transition */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+
+}
+
+
+/* =========================================================
+   2. DARK MODE VARIABLES
+   ========================================================= */
+
+body.dark-mode {
+
+    --background-color: #020617;
+    --surface-color: #0f172a;
+
+    --text-color: #f8fafc;
+    --muted-text: #cbd5e1;
+
+    --border-color: #1e293b;
+
+    --shadow-small:
+        0 4px 15px rgba(0, 0, 0, 0.30);
+
+    --shadow-medium:
+        0 10px 30px rgba(0, 0, 0, 0.40);
+
+    --shadow-large:
+        0 20px 50px rgba(0, 0, 0, 0.50);
+}
+
+
+/* =========================================================
+   3. UNIVERSAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   4. HTML
+   ========================================================= */
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* =========================================================
+   5. BODY
+   ========================================================= */
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    line-height: 1.6;
+
+    background-color:
+        var(--background-color);
+
+    color:
+        var(--text-color);
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+
+}
+
+
+/* =========================================================
+   6. IMAGES
+   ========================================================= */
+
+img {
+
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+
+}
+
+
+/* =========================================================
+   7. LINKS
+   ========================================================= */
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+/* =========================================================
+   8. HEADER
+   ========================================================= */
+
+.header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    width: 100%;
+
+    background:
+        var(--surface-color);
+
+    border-bottom:
+        1px solid var(--border-color);
+
+    box-shadow:
+        var(--shadow-small);
+
+    transition:
+        background-color var(--transition-normal);
+
+}
+
+
+/* =========================================================
+   HEADER CONTAINER - FLEXBOX
+   ========================================================= */
+
+.header-container {
+
+    width: min(92%, var(--container-width));
+
+    margin-inline: auto;
+
+    padding: 1rem 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1rem;
+
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+
+    font-size:
+        clamp(1.3rem, 4vw, 1.8rem);
+
+    font-weight: 800;
+
+    color:
+        var(--primary-color);
+
+    letter-spacing: 0.5px;
+
+    transition:
+        transform var(--transition-fast);
+
+}
+
+
+.logo:hover {
+
+    transform:
+        scale(1.05);
+
+}
+
+
+/* =========================================================
+   9. NAVIGATION
+   ========================================================= */
+
+.nav-list {
+
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 0.4rem;
+
+}
+
+
+/* =========================================================
+   NAV LINKS
+   ========================================================= */
+
+.nav-list a {
+
+    display: block;
+
+    padding:
+        0.5rem 0.9rem;
+
+    border-radius:
+        var(--radius-small);
+
+    font-size:
+        0.95rem;
+
+    font-weight: 600;
+
+    color:
+        var(--text-color);
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+
+/* =========================================================
+   NAV HOVER
+   ========================================================= */
+
+.nav-list a:hover,
+.nav-list a.active {
+
+    color: white;
+
+    background:
+        var(--primary-color);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =========================================================
+   THEME TOGGLE
+   ========================================================= */
+
+.theme-toggle {
+
+    border: none;
+
+    cursor: pointer;
+
+    width: 42px;
+
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        var(--background-color);
+
+    color:
+        var(--text-color);
+
+    font-size: 1.1rem;
+
+    border:
+        1px solid var(--border-color);
+
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-normal);
+
+}
+
+
+.theme-toggle:hover {
+
+    transform:
+        rotate(20deg) scale(1.08);
+
+}
+
+
+/* =========================================================
+   10. MAIN
+   ========================================================= */
+
+main {
+
+    width:
+        min(92%, var(--container-width));
+
+    margin-inline:
+        auto;
+
+}
+
+
+/* =========================================================
+   11. HERO
+   ========================================================= */
+
+.hero {
+
+    min-height:
+        70vh;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+    padding:
+        var(--space-xl) 0;
+
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.hero-content {
+
+    max-width:
+        750px;
+
+}
+
+
+/* =========================================================
+   HERO LABEL
+   ========================================================= */
+
+.hero-label {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        var(--space-sm);
+
+    padding:
+        0.35rem 0.8rem;
+
+    border-radius:
+        50px;
+
+    background:
+        rgba(37, 99, 235, 0.10);
+
+    color:
+        var(--primary-color);
+
+    font-size:
+        0.8rem;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.hero h1 {
+
+    font-size:
+        clamp(2.5rem, 9vw, 5rem);
+
+    line-height:
+        1.05;
+
+    margin-bottom:
+        var(--space-md);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary-color),
+            var(--secondary-color)
+        );
+
+    -webkit-background-clip:
+        text;
+
+    background-clip:
+        text;
+
+    color:
+        transparent;
+
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.hero-description {
+
+    max-width:
+        650px;
+
+    margin-inline:
+        auto;
+
+    color:
+        var(--muted-text);
+
+    font-size:
+        clamp(1rem, 3vw, 1.2rem);
+
+    margin-bottom:
+        var(--space-md);
+
+}
+
+
+/* =========================================================
+   HERO BUTTON
+   ========================================================= */
+
+.hero-button {
+
+    display:
+        inline-block;
+
+    padding:
+        0.8rem 1.5rem;
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--primary-color);
+
+    color:
+        white;
+
+    font-weight:
+        700;
+
+    box-shadow:
+        var(--shadow-small);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal),
+        background-color var(--transition-normal);
+
+}
+
+
+.hero-button:hover {
+
+    background:
+        var(--primary-dark);
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        var(--shadow-medium);
+
+}
+
+
+/* =========================================================
+   12. PROJECT SECTION
+   ========================================================= */
+
+.projects-section {
+
+    padding:
+        var(--space-xl) 0;
+
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.section-heading {
+
+    text-align:
+        center;
+
+    max-width:
+        700px;
+
+    margin-inline:
+        auto;
+
+    margin-bottom:
+        var(--space-lg);
+
+}
+
+
+.section-label {
+
+    color:
+        var(--primary-color);
+
+    font-size:
+        0.8rem;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        0.5rem;
+
+}
+
+
+.section-heading h2 {
+
+    font-size:
+        clamp(1.8rem, 5vw, 3rem);
+
+    margin-bottom:
+        1rem;
+
+}
+
+
+.section-heading > p:last-child {
+
+    color:
+        var(--muted-text);
+
+}
+
+
+/* =========================================================
+   13. PROJECT GRID
+   MOBILE FIRST
+   ========================================================= */
+
+.projects-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr;
+
+    gap:
+        var(--space-md);
+
+}
+
+
+/* =========================================================
+   PROJECT CARD
+   ========================================================= */
+
+.project-card {
+
+    overflow:
+        hidden;
+
+    background:
+        var(--surface-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius-large);
+
+    box-shadow:
+        var(--shadow-small);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal),
+        border-color var(--transition-normal);
+
+}
+
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+.project-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        var(--shadow-large);
+
+    border-color:
+        var(--primary-color);
+
+}
+
+
+/* =========================================================
+   PROJECT IMAGE
+   ========================================================= */
+
+.project-image {
+
+    overflow:
+        hidden;
+
+    background:
+        var(--background-color);
+
+}
+
+
+/* =========================================================
+   PROJECT IMAGE STYLE
+   ========================================================= */
+
+.project-image img {
+
+    width:
+        100%;
+
+    height:
+        230px;
+
+    object-fit:
+        cover;
+
+    transition:
+        transform 0.5s ease;
+
+}
+
+
+/* =========================================================
+   IMAGE HOVER ZOOM
+   ========================================================= */
+
+.project-card:hover .project-image img {
+
+    transform:
+        scale(1.06);
+
+}
+
+
+/* =========================================================
+   SECOND IMAGE
+   ========================================================= */
+
+.secondary-image {
+
+    border-top:
+        1px solid var(--border-color);
+
+}
+
+
+/* =========================================================
+   PROJECT CONTENT
+   ========================================================= */
+
+.project-content {
+
+    padding:
+        1.5rem;
+
+}
+
+
+/* =========================================================
+   PROJECT NUMBER
+   ========================================================= */
+
+.project-number {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        0.5rem;
+
+    color:
+        var(--primary-color);
+
+    font-weight:
+        800;
+
+    font-size:
+        0.85rem;
+
+}
+
+
+/* =========================================================
+   PROJECT TITLE
+   ========================================================= */
+
+.project-content h3 {
+
+    font-size:
+        1.4rem;
+
+    margin-bottom:
+        0.6rem;
+
+}
+
+
+/* =========================================================
+   PROJECT DESCRIPTION
+   ========================================================= */
+
+.project-content p {
+
+    color:
+        var(--muted-text);
+
+    margin-bottom:
+        1rem;
+
+}
+
+
+/* =========================================================
+   PROJECT LINK
+   ========================================================= */
+
+.project-link {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    font-weight:
+        700;
+
+    color:
+        var(--primary-color);
+
+    transition:
+        gap var(--transition-fast),
+        color var(--transition-fast);
+
+}
+
+
+.project-link:hover {
+
+    color:
+        var(--secondary-color);
+
+}
+
+
+/* =========================================================
+   14. INSPIRATION
+   ========================================================= */
+
+.inspiration {
+
+    padding:
+        var(--space-xl) 0;
+
+}
+
+
+.inspiration-box {
+
+    padding:
+        clamp(2rem, 6vw, 4rem);
+
+    text-align:
+        center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.08),
+            rgba(124, 58, 237, 0.08)
+        );
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius-large);
+
+}
+
+
+/* =========================================================
+   QUOTE ICON
+   ========================================================= */
+
+.quote-icon {
+
+    display:
+        block;
+
+    font-size:
+        4rem;
+
+    line-height:
+        0.5;
+
+    color:
+        var(--primary-color);
+
+    opacity:
+        0.5;
+
+}
+
+
+/* =========================================================
+   INSPIRATION TITLE
+   ========================================================= */
+
+.inspiration h2 {
+
+    margin-bottom:
+        1rem;
+
+    font-size:
+        clamp(1.5rem, 4vw, 2.2rem);
+
+}
+
+
+/* =========================================================
+   BLOCKQUOTE
+   ========================================================= */
+
+blockquote {
+
+    font-size:
+        clamp(1.1rem, 4vw, 1.5rem);
+
+    font-style:
+        italic;
+
+    color:
+        var(--muted-text);
+
+}
+
+
+/* =========================================================
+   AUTHOR
+   ========================================================= */
+
+.author {
+
+    margin-top:
+        0.75rem;
+
+    font-weight:
+        700;
+
+    color:
+        var(--primary-color);
+
+}
+
+
+/* =========================================================
+   15. FOOTER
+   ========================================================= */
+
+.footer {
+
+    padding:
+        2rem 1rem;
+
+    text-align:
+        center;
+
+    background:
+        var(--surface-color);
+
+    border-top:
+        1px solid var(--border-color);
+
+    color:
+        var(--muted-text);
+
+}
+
+
+.footer p:first-child {
+
+    font-weight:
+        700;
+
+    color:
+        var(--text-color);
+
+    margin-bottom:
+        0.3rem;
+
+}
+
+
+/* =========================================================
+   16. TABLET
+   768px+
+   ========================================================= */
+
+@media (min-width: 768px) {
+
+
+    /* HEADER */
+
+    .header-container {
+
+        flex-direction:
+            row;
+
+        justify-content:
+            space-between;
+
+    }
+
+
+    /* NAVIGATION */
+
+    .nav-list {
+
+        flex-direction:
+            row;
+
+        gap:
+            0.5rem;
+
+    }
+
+
+    /* PROJECT GRID */
+
+    .projects-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+
+    }
+
+
+    /* PROJECT IMAGES */
+
+    .project-image img {
+
+        height:
+            250px;
+
+    }
+
+}
+
+
+/* =========================================================
+   17. DESKTOP
+   1024px+
+   ========================================================= */
+
+@media (min-width: 1024px) {
+
+
+    /* HEADER */
+
+    .header-container {
+
+        padding:
+            1.2rem 0;
+
+    }
+
+
+    /* PROJECT GRID */
+
+    .projects-grid {
+
+        grid-template-columns:
+            repeat(
+                3,
+                minmax(0, 1fr)
+            );
+
+        gap:
+            2rem;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height:
+            80vh;
+
+    }
+
+
+    /* PROJECT IMAGE */
+
+    .project-image img {
+
+        height:
+            260px;
+
+    }
+
+}
+
+
+/* =========================================================
+   18. LARGE DESKTOP
+   1400px+
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+
+    main {
+
+        width:
+            min(90%, 1300px);
+
+    }
+
+
+    .projects-grid {
+
+        gap:
+            2.5rem;
+
+    }
+
+
+    .project-image img {
+
+        height:
+            280px;
+
+    }
+
+}
+
+
+/* =========================================================
+   19. ACCESSIBILITY
+   ========================================================= */
+
+a:focus-visible,
+button:focus-visible {
+
+    outline:
+        3px solid var(--secondary-color);
+
+    outline-offset:
+        4px;
+
+}
+
+
+/* =========================================================
+   20. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior:
+            auto;
+
+    }
+
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+    }
+
+}
+
